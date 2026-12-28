@@ -39,7 +39,6 @@ import { image } from "./basic/image.ts";
 import { icon } from "./basic/icon.ts";
 import { video } from "./basic/video.ts";
 import { map } from "./basic/map.ts";
-import { codeBlock } from "./basic/code-block.ts";
 import { button } from "./form/button.ts";
 import { buttonGroup, buttonGroupSeparator, buttonGroupText } from "./form/button-group.ts";
 import { toggle } from "./form/toggle.ts";
@@ -140,7 +139,6 @@ import {
   tableHead,
   tableCell,
 } from "./display/table.ts";
-import { chart } from "./display/chart.ts";
 import {
   timeline,
   timelineItem,
@@ -380,7 +378,6 @@ const elements = [
   icon,
   video,
   map,
-  codeBlock,
   button,
   buttonGroup,
   buttonGroupSeparator,
@@ -479,7 +476,6 @@ const elements = [
   tableRow,
   tableHead,
   tableCell,
-  chart,
   timeline,
   timelineItem,
   timelineMarker,

@@ -47,7 +47,6 @@ import { ImageView } from "./basic/image.view.tsx";
 import { IconView } from "./basic/icon.view.tsx";
 import { VideoView } from "./basic/video.view.tsx";
 import { MapView } from "./basic/map.view.tsx";
-import { CodeBlockView } from "./basic/code-block.view.tsx";
 import { ButtonView } from "./form/button.view.tsx";
 import {
   ButtonGroupSeparatorView,
@@ -163,7 +162,6 @@ import {
   TableRowView,
   TableView,
 } from "./display/table.view.tsx";
-import { ChartView } from "./display/chart.view.tsx";
 import {
   TimelineConnectorView,
   TimelineDescriptionView,
@@ -638,7 +636,6 @@ const views = defineViews(elements, {
   icon: { view: IconView },
   video: { view: VideoView },
   map: { view: MapView },
-  "code-block": { view: CodeBlockView },
   button: { view: ButtonView },
   "button-group": {
     view: ButtonGroupView,
@@ -1029,7 +1026,6 @@ const views = defineViews(elements, {
   "table-row": { view: TableRowView, repeats: true },
   "table-head": { view: TableHeadView, repeats: true },
   "table-cell": { view: TableCellView, repeats: true },
-  chart: { view: ChartView },
   timeline: {
     view: TimelineView,
     children: [
