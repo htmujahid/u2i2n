@@ -1,28 +1,34 @@
-import { useState } from "react";
-import { Text, type TextTag } from "@/text/index.tsx";
+import { createLocalStorage } from "@ui-sdk/core";
+import { Preferences } from "@ui-sdk/react/preferences";
+import { Route, Switch } from "wouter";
+import { colorScheme } from "./color-scheme.ts";
+import { EditorRoot } from "./editor/react/index.ts";
+import { elements } from "./elements/index.ts";
+import { body } from "./elements/layout/body.ts";
+import { views } from "./elements/views.ts";
+import { paths } from "./paths.ts";
+import { Preview } from "./preview/preview.tsx";
+import { devices } from "./workspace/devices.ts";
+import { Workspace } from "./workspace/workspace.tsx";
 
-const tags: TextTag[] = ["p", "span", "h1", "h2", "h3"];
+const storage = createLocalStorage("page");
 
 export default function App() {
-  const [tag, setTag] = useState<TextTag>("h1");
-
   return (
-    <main className="flex flex-col items-start gap-4 p-8">
-      <label className="flex items-center gap-2">
-        Tag
-        <select
-          value={tag}
-          onChange={(event) => setTag(event.target.value as TextTag)}
-          className="rounded border border-neutral-500 px-2 py-1"
-        >
-          {tags.map((tag) => (
-            <option key={tag}>{tag}</option>
-          ))}
-        </select>
-      </label>
-      <Text tag={tag} className="[h1&]:text-4xl [h2&]:text-3xl [h3&]:text-2xl">
-        Hello world
-      </Text>
-    </main>
+    <Preferences preferences={[colorScheme]}>
+      {/* Around both pages, so going from one to the other keeps what was made. */}
+      <EditorRoot
+        elements={elements}
+        root={body.key}
+        views={views}
+        devices={devices}
+        storage={storage}
+      >
+        <Switch>
+          <Route path={paths.preview} component={Preview} />
+          <Route component={Workspace} />
+        </Switch>
+      </EditorRoot>
+    </Preferences>
   );
 }
