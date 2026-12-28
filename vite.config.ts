@@ -4,6 +4,7 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  resolve: { tsconfigPaths: true },
   staged: {
     "*": "vp check --fix",
   },

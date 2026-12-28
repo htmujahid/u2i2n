@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Text, type TextTag } from "./text/index.tsx";
+import { Text, type TextTag } from "@/text/index.tsx";
 
 const tags: TextTag[] = ["p", "span", "h1", "h2", "h3"];
 
